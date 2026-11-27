@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.cache/
+runs/
+yolo_dataset/
+checkpoints/
+*.pt
+*.pth
+.env
+.venv
+external/

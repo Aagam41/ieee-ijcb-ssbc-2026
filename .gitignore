@@ -1,0 +1,27 @@
+# Large data / weights / environments
+datasets/
+venv/
+__pycache__/
+*.pt
+*.pth
+*.bin
+*.zip
+*.tar
+*.tar.gz
+*.ckpt
+*.safetensors
+runs/
+checkpoints/
+logs/
+Evaluation/
+documents/
+*.png
+*.jpg
+*.jpeg
+*.overlay.png
+.ipynb_checkpoints/
+.opencode/
+*.pyc
+.DS_Store
+node_modules/
+_site/

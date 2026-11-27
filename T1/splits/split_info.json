@@ -1,0 +1,8 @@
+{
+  "mode": "adapted",
+  "n_total": 15430,
+  "n_train": 13887,
+  "n_val": 1543,
+  "val_split": 0.1,
+  "seed": 42
+}

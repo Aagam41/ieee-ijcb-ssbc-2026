@@ -1,0 +1,74 @@
+# Config for SSBC 2026 Task 1 — sclera VLM segmentation
+
+experiment:
+  name: "sclera_vlm_v1"
+  seed: 42
+  output_dir: "runs"
+  log_every: 50
+  val_every: 1
+
+data:
+  datasets: ["masd_1", "sbvpi", "syncroi_1"]
+  roots:
+    masd_1:    "/home/aagamsheth/Documents/SSBC_10th_2026/T1/datasets/t1/MASD_1"
+    sbvpi:     "/home/aagamsheth/Documents/SSBC_10th_2026/T1/datasets/t1/SBVPI"
+    syncroi_1: "/home/aagamsheth/Documents/SSBC_10th_2026/T1/datasets/t1/SynCROI_1"
+  image_size: 512
+  batch_size: 8
+  num_workers: 4
+  val_split: 0.1
+  test_split: 0.1
+  augment: true
+  prompts_cache: ".cache/prompts"
+
+prompts:
+  text_template: "sclera region of the human eye, the white area surrounding the iris"
+  use_text: true
+  use_box: true
+  use_points: true
+  n_points: 4
+  gt_box_prob_start: 1.0
+  gt_box_prob_end: 0.0
+  train_yolo_warmup_epochs: 30
+  # Point perturbation — forces the model to actually attend to SAM prompts.
+  point_jitter_std: 20            # pixels; Gaussian noise added to positive points
+  point_dropout_prob: 0.15        # probability of dropping each point during training
+  point_consistency_weight: 0.1   # auxiliary loss weight for point-consistency term
+
+model:
+  backbone: "swin"
+  swin_variant: "tiny"
+  pretrained: true
+  use_gsc_fue: true
+  use_murf: false
+  murf_scales: [384, 512, 768]
+  text_encoder: "biomedclip"
+  text_freeze: true
+  prompt_encoder: "sam"
+  sam_checkpoint: "checkpoints/sam_vit_b.pth"
+  fusion:
+    n_layers: 2
+    n_heads: 8
+    pool_size: 8
+    decoder_stages: [2, 3]
+
+train:
+  epochs: 200
+  optimizer: "adamw"
+  lr: 1.0e-4
+  weight_decay: 1.0e-2
+  scheduler: "cosine"
+  warmup_epochs: 5
+  mixed_precision: false
+  grad_clip: 1.0
+
+loss:
+  dice_weight: 1.0
+  bce_weight: 1.0
+  boundary_weight: 0.5
+  text_align_weight: 0.0
+
+yolo:
+  weights: "yolov8n.pt"
+  conf_threshold: 0.25
+  iou_threshold: 0.5

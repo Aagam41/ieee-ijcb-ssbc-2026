@@ -1,0 +1,8 @@
+__pycache__/
+*.pt
+*.jpg
+*.jpeg
+*.png
+*.zip
+*.csv
+*.json
